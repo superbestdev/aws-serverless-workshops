@@ -73,7 +73,9 @@ Resources:
             Statement: 
               - 
                 Effect: Allow
-                Action: dynamodb:PutItem
+                Action: 
+                  - dynamodb:PutItem
+                  - dynamodb:Scan
                 Resource: !GetAtt RidesTable.Arn
   
   RequestUnicornFunction:
@@ -147,6 +149,7 @@ Resources:
                       body: JSON.stringify({
                           RideId: rideId,
                           Unicorn: unicorn,
+                          UnicornName: unicorn.Name,
                           Eta: '30 seconds',
                           Rider: username,
                       }),
