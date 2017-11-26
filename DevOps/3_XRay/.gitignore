@@ -1,5 +1,2 @@
-output.yaml
-*template-export.yml
-*.zip
+*-output.yaml
 node_modules
-site-packages
